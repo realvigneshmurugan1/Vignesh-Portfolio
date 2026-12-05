@@ -16,7 +16,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: dark; 
   --gutter: clamp(16px, 4vw, 56px);
 }
 
