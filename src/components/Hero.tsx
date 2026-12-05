@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { achievements, certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
+import { experience, profile, projects, type ProfileId } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
@@ -37,16 +37,16 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
   const meta = [
-    education[0].period.split(' – ')[0].split(' ')[1] + ' – Present',
-    'B.Tech AI & ML',
+    `${experience[experience.length - 1].period.split(' – ')[0].split(' ')[1]} – Present`,
+    profile.role,
     `${projects.length} Originals`,
-    `${certifications.length} Certifications`,
+    `${profile.yearsOfExperience} Years`,
   ];
 
   const floating = [
-    { text: education[0].score, sub: 'B.Tech AI & ML', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: `${achievements[0].title}`, sub: achievements[0].org, pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Java · React · Node.js', sub: 'Primary stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: `${profile.yearsOfExperience} Years`, sub: 'Professional experience', pos: 'left-[2%] top-[30%]', depth: 1 },
+    { text: experience[0].company, sub: experience[0].role, pos: 'right-[0%] top-[18%]', depth: -1 },
+    { text: 'React · Node.js · Java · AWS', sub: 'Core stack', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
   ];
 
   return (
